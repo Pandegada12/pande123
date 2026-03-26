@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Penting 😏</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background: black;
+  color: white;
+  overflow: hidden;
+  text-align: center;
+}
+
+/* HALAMAN AWAL */
+#start {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* CHAOS */
+#chaos {
+  display: none;
+}
+
+button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  position: absolute;
+  background: red;
+  color: white;
+}
+
+.fake {
+  background: gray;
+}
+
+/* CHAT */
+#chat {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background: #111;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  opacity: 0;
+  transition: 0.5s;
+}
+
+/* ERROR */
+#error {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+  color: lime;
+  font-family: monospace;
+  display: none;
+  padding: 20px;
+  font-size: 12px;
+}
+
+/* BLACKOUT */
+#blackout {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  z-index: 999;
+  opacity: 0;
+  transition: 1s;
+}
+</style>
+</head>
+
+<body>
+
+<!-- STEP 1 -->
+<div id="start">
+  Coba klik bentar penting 😏
+</div>
+
+<!-- STEP 2 -->
+<div id="chaos">
+  <h2 id="title">Coba klik tombolnya 😏</h2>
+  <button id="btn">Klik</button>
+
+  <div id="chat">Udah dibilang penting 😏</div>
+
+  <div id="error">
+    SYSTEM ERROR...<br><br>
+    Loading data...<br>
+    █████░░░░ 50%<br>
+    Mengakses sistem...<br>
+    Jangan keluar...<br>
+  </div>
+
+  <div id="blackout">yahahahaha wkoakwoakokawkwokaokwo</div>
+
+  <audio id="laugh" preload="auto">
+    <source src="https://www.soundjay.com/human/laugh-evil-1.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<script>
+let start = document.getElementById("start");
+let chaos = document.getElementById("chaos");
+
+start.addEventListener("click", () => {
+  start.style.display = "none";
+  chaos.style.display = "block";
+  startChaos();
+});
+
+function startChaos() {
+  let btn = document.getElementById("btn");
+  let title = document.getElementById("title");
+  let blackout = document.getElementById("blackout");
+  let chat = document.getElementById("chat");
+  let error = document.getElementById("error");
+  let laugh = document.getElementById("laugh");
+
+  // aktifkan audio (biar iPhone izinkan)
+  laugh.play().catch(()=>{});
+
+  setTimeout(() => chat.style.opacity = 1, 1000);
+
+  function kabur() {
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 60);
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+  }
+
+  setInterval(kabur, 300);
+  btn.addEventListener("touchstart", kabur);
+  btn.addEventListener("mouseover", kabur);
+
+  // tombol palsu
+  setInterval(() => {
+    for (let i = 0; i < 4; i++) {
+      let fake = document.createElement("button");
+      fake.innerText = "Klik 😈";
+      fake.className = "fake";
+
+      fake.style.left = Math.random() * window.innerWidth + "px";
+      fake.style.top = Math.random() * window.innerHeight + "px";
+
+      fake.onclick = () => {
+        alert("Salah 🤣");
+        fake.remove();
+      };
+
+      document.body.appendChild(fake);
+      setTimeout(() => fake.remove(), 1500);
+    }
+  }, 900);
+
+  // shake ringan (biar gak glitch di iPhone)
+  setInterval(() => {
+    document.body.style.transform =
+      "translate(" + (Math.random()*6-3) + "px," + (Math.random()*6-3) + "px)";
+  }, 100);
+
+  // text ngejek
+  let texts = [
+    "Klik dong 😏",
+    "Kok susah? 🤣",
+    "Pelan banget 😭",
+    "Serius gak bisa? 😈"
+  ];
+
+  setInterval(() => {
+    title.innerText = texts[Math.floor(Math.random() * texts.length)];
+  }, 1500);
+
+  // error
+  setTimeout(() => {
+    error.style.display = "block";
+  }, 20000);
+
+  // blackout + suara
+  setTimeout(() => {
+    error.style.display = "none";
+    blackout.style.opacity = 1;
+    laugh.play().catch(()=>{});
+  }, 30000);
+}
+</script>
+
+</body>
+</html>
